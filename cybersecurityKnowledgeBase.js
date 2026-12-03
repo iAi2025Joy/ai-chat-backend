@@ -662,6 +662,11 @@ export const PRIVACY_LAW_WEEKLY_UPDATE_CHUNKS = [
 // ------------------------------------------------------------------
 export const CYBERSECURITY_DAILY_UPDATE_CHUNKS = [
   {
+    "id": "daily-2026-12-03-1",
+    "title": "[2026-12-03] [United States] Defense Critical Infrastructure Community Coordination Guide",
+    "text": "The Defense Critical Infrastructure Community Coordination Guide released by CISA provides a framework for collaboration and coordination among stakeholders responsible for enhancing the resilience of critical infrastructure within the defense sector. It emphasizes the importance of a unified approach to protect and sustain critical systems against various threats. (Source: CISA (US), https://www.cisa.gov/resources-tools/resources/defense-critical-infrastructure-community-coordination-guide)"
+  },
+  {
     "id": "daily-2026-11-12-1",
     "title": "[2026-11-12] [United States] Urges Hardening of Industrial Refrigeration and Cold Chain Systems",
     "text": "The US Government, through CISA, is urging partners to improve security in industrial refrigeration and cold chain monitoring systems to protect critical infrastructure. This initiative highlights the need for enhanced cybersecurity measures in essential supply chain operations. (Source: CISA (US), https://www.cisa.gov/resources-tools/resources/us-government-partners-urge-hardening-industrial-refrigeration-and-cold-chain-monitoring-systems)"
