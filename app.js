@@ -1037,7 +1037,7 @@
   function buildModelsCardHtml() {
     const boxes = [
       buildModelBoxHtml("💬", "General Chat", "Web search included", "handleModelBoxClick('chat')", false),
-      buildModelBoxHtml("📈", "Prediction Model", "Gold · Oil · Dollar Index", "handleModelBoxClick('prediction')", false),
+      buildModelBoxHtml("📈", "Prediction Model", "Gold · Oil · Bitcoin · Dollar Index", "handleModelBoxClick('prediction')", false),
       buildModelBoxHtml("🔬", "Science and Research", "Deep research & analysis", "handleModelBoxClick('science')", false),
       buildModelBoxHtml("🔒", "Cybersecurity and Capacity Building", "GCSCC CMM-grounded", "handleModelBoxClick('cybersecurity')", false),
       buildModelBoxHtml("💻", "Code", "Coming soon", "handleModelBoxClick('code')", false),
@@ -1059,6 +1059,7 @@
     const boxes = [
       buildModelBoxHtml("🥇", "Gold", "", "handleMarketBoxClick('gold')", false),
       buildModelBoxHtml("🛢️", "Oil", "", "handleMarketBoxClick('oil')", false),
+      buildModelBoxHtml("₿", "Bitcoin", "", "handleMarketBoxClick('bitcoin')", false),
       buildModelBoxHtml("💵", "Dollar Index (DXY)", "", "handleMarketBoxClick('dxy')", false),
       // Placeholder for markets beyond gold/oil/DXY (e.g. stocks) --
       // exact selection still to be determined; shown dimmed the same
@@ -1135,6 +1136,8 @@
       quickAsk("What is your current gold price prediction?", "modelsBtn", "Prediction", "prediction");
     } else if (market === "oil") {
       quickAsk("What is your current oil price prediction?", "modelsBtn", "Prediction", "prediction");
+    } else if (market === "bitcoin") {
+      quickAsk("What is your current bitcoin price prediction?", "modelsBtn", "Prediction", "prediction");
     } else if (market === "dxy") {
       quickAsk("What is your current dollar index prediction?", "modelsBtn", "Prediction", "prediction");
     }
@@ -2249,6 +2252,18 @@
     return { text: out, expressions };
   }
 
+  // Replaces math placeholders with readable plain text -- for PDF spots
+  // that can only print plain text (headings, table cells). Without this
+  // the invisible \u0001 placeholder characters print as nothing and
+  // leave a stray "MATH5" in the PDF (the confirmed real bug).
+  function mathPlaceholdersToPlainText(str, mathContext) {
+    if (!str) return str;
+    return str.replace(/\u0001MATH\d+\u0001/g, (key) => {
+      const original = mathContext && mathContext.all && mathContext.all.get(key);
+      return original ? latexToPlainTextFallback(original.latex) : "";
+    });
+  }
+
   // Pre-renders every extracted expression to a real image up front
   // (in parallel), so layout code can synchronously know each image's
   // dimensions instead of awaiting mid-layout. Returns both the
@@ -2624,9 +2639,9 @@
           pushWords(original ? latexToPlainTextFallback(original.latex) : "", false);
         }
       } else if (match[1] !== undefined) {
-        pushWords(match[1], true); // **bold**
+        pushWords(mathPlaceholdersToPlainText(match[1], mathContext), true); // **bold** -- math inside bold text becomes readable text (a bare placeholder would print as "MATH5")
       } else {
-        pushWords(match[2], false, match[3]); // [text](url)
+        pushWords(mathPlaceholdersToPlainText(match[2], mathContext), false, match[3]); // [text](url)
       }
       lastIndex = match.index + match[0].length;
     }
@@ -2638,7 +2653,7 @@
       if (tok.math) {
         // Scales the real rendered image to match the surrounding
         // text's line height, preserving its real aspect ratio.
-        const imgHeight = lineHeight * 0.95;
+        const imgHeight = Math.min(Math.max((tok.math.height / 3) * ((fontSize * 1.1) / 22), lineHeight * 0.9), lineHeight * 2.2);
         const imgWidth = (tok.math.width / tok.math.height) * imgHeight;
         if (curX + imgWidth > x + maxWidth) {
           curY += lineHeight;
@@ -2761,7 +2776,11 @@
       if (soloMathMatch) {
         const mathInfo = mathContext.rendered.get(soloMathMatch[0]);
         if (mathInfo) {
-          const targetHeight = 26;
+          // Sized from the real rendered height (canvas is 3x a 22px font) so
+          // a one-line equation and a tall fraction both get the SAME glyph
+          // size (~15pt), instead of every equation being squeezed into one
+          // fixed 26pt box.
+          const targetHeight = Math.min(Math.max((mathInfo.height / 3) * (15 / 22), 18), 70);
           const targetWidth = Math.min((mathInfo.width / mathInfo.height) * targetHeight, maxWidth);
           const finalHeight = targetWidth < (mathInfo.width / mathInfo.height) * targetHeight
             ? targetWidth / (mathInfo.width / mathInfo.height)
@@ -2893,12 +2912,20 @@
         doc.setFontSize(10);
         parsedRows.forEach((row, rowIdx) => {
           doc.setFont(undefined, rowIdx === 0 ? "bold" : "normal");
-          const cellLines = row.map((cell) => doc.splitTextToSize(stripPdfUnsupportedChars(cell), colWidth - 4));
+          const cellLines = row.map((cell) => doc.splitTextToSize(stripPdfUnsupportedChars(mathPlaceholdersToPlainText(cell, mathContext)), colWidth - 4));
           const rowLineCount = Math.max(1, ...cellLines.map((l) => l.length));
           const rowHeight = rowLineCount * 12 + 4;
           y = ensureSpace(y, rowHeight);
+          // Grid lines for every cell, light-grey shaded header row.
+          doc.setDrawColor(150, 150, 150);
+          doc.setLineWidth(0.5);
+          if (rowIdx === 0) doc.setFillColor(236, 236, 236);
+          for (let c = 0; c < colCount; c++) {
+            doc.rect(startX + c * colWidth, y - 10, colWidth, rowHeight, rowIdx === 0 ? "FD" : "S");
+          }
+          doc.setTextColor(0, 0, 0);
           cellLines.forEach((wrappedLines, colIdx) => {
-            wrappedLines.forEach((l, lineIdx) => { doc.text(l, startX + colIdx * colWidth, y + lineIdx * 12); });
+            wrappedLines.forEach((l, lineIdx) => { doc.text(l, startX + colIdx * colWidth + 3, y + lineIdx * 12); });
           });
           y += rowHeight;
         });
@@ -2910,7 +2937,7 @@
       const headerMatch = line.match(/^(#{1,3})\s+(.*)$/);
       if (headerMatch) {
         const fontSize = headerMatch[1].length === 1 ? 15 : headerMatch[1].length === 2 ? 13 : 12;
-        const cleaned = headerMatch[2].replace(/\*\*/g, "");
+        const cleaned = mathPlaceholdersToPlainText(headerMatch[2], mathContext).replace(/\*\*/g, "");
         doc.setFontSize(fontSize);
         doc.setFont(undefined, "bold");
         const wrapped = doc.splitTextToSize(cleaned, maxWidth);
@@ -3909,6 +3936,11 @@
     const file = input.files && input.files[0];
     input.value = "";
     if (!file) return;
+    processSchoolDocumentFile(file);
+  }
+
+  // Shared by the Upload Document button and Ctrl+V paste.
+  function processSchoolDocumentFile(file) {
     schoolWizard._uploadingFileName = file.name;
     showSchoolQuestionScreen();
     if (DOCUMENT_EXTENSIONS.includes(getFileExtension(file.name))) {
@@ -4108,6 +4140,7 @@
       renderWebImages(answerEl);
       renderCodeBlocks(answerEl);
       renderProjectZip(answerEl);
+      renderCreatedPdfs(answerEl);
       renderMathInMessage(answerEl);
     }
   }
@@ -4328,16 +4361,20 @@
   function handleFileSelected(event) {
     const files = Array.from(event.target.files || []);
     event.target.value = ""; // reset so selecting the same file(s) again still fires onchange
-    for (const file of files) {
-      if (file.type.startsWith("image/")) {
-        attachImageFile(file);
-      } else if (file.type.startsWith("audio/")) {
-        transcribeUploadedAudioFile(file);
-      } else if (DOCUMENT_EXTENSIONS.includes(getFileExtension(file.name))) {
-        attachDocumentFile(file);
-      } else {
-        attachTextFile(file);
-      }
+    for (const file of files) routeAttachedFile(file);
+  }
+
+  // Routes ONE file (picked or pasted) to the right reader by type --
+  // shared by the file picker and Ctrl+V paste so both behave the same.
+  function routeAttachedFile(file) {
+    if (file.type.startsWith("image/")) {
+      attachImageFile(file);
+    } else if (file.type.startsWith("audio/")) {
+      transcribeUploadedAudioFile(file);
+    } else if (DOCUMENT_EXTENSIONS.includes(getFileExtension(file.name))) {
+      attachDocumentFile(file);
+    } else {
+      attachTextFile(file);
     }
   }
 
@@ -6713,7 +6750,7 @@
   const DEFAULT_INPUT_PLACEHOLDER = "Ask GARNET about anything you may have in mind";
   const PLACEHOLDER_BY_KEY = {
     chat: DEFAULT_INPUT_PLACEHOLDER,
-    prediction: "Ask about gold, oil, and USA dollar interest rate prices. In the near future we'll be adding NYSE stocks too -- or ask about anything else you may have in mind.",
+    prediction: "Ask about gold, oil, Bitcoin, and USA dollar interest rate prices. In the near future we'll be adding NYSE stocks too -- or ask about anything else you may have in mind.",
     science: "Ask about science and research, request a technical or academic paper, or get help with math and geometry problems -- or ask about anything else you may have in mind.",
     science_school: "Ask any school subject question, KG1 through Grade 12 -- IG, SAT, IB, AP, or any other system. Attach a photo, Word, Excel, or PDF file of the question if you have it.",
     science_research_assistant: "Ask me to find literature on a topic, analyze existing research, discuss it in depth, or suggest research methods and analysis tools -- or ask about anything else you may have in mind.",
@@ -8745,6 +8782,253 @@
   // shows the project name and a list of included files, with a
   // download button that builds the actual zip bytes lazily (only when
   // clicked, not on every render) and triggers a real download.
+  // Download card for the create_pdf tool. The server only sends the
+  // structured content in a <div class="create-pdf" data-pdf="..."> marker
+  // (see pdfTool.js); nothing on this side used to turn that marker into
+  // anything, so the reply showed NO card and the model improvised a fake
+  // "sandbox:" link. The real PDF is built here in the browser (jsPDF),
+  // through the same renderMarkdownPdfBody the School/research PDFs use, so
+  // headings, tables, bullets and typeset math all render the same way.
+  // The model sometimes writes "## Title" INSIDE a heading's own text,
+  // which would print a stray "##" -- headings already are headings.
+  function stripLeadingHashes(t) { return String(t == null ? "" : t).replace(/^\s*#{1,6}\s*/, ""); }
+
+  function createPdfSectionsToMarkdown(sections) {
+    const cell = (c) => {
+      let t = String(c == null ? "" : c).replace(/\|/g, "/").replace(/\r?\n/g, " ").trim();
+      // A formula cell written as bare LaTeX ("v = \frac{d}{t}", no \( \)
+      // delimiters) would print as raw code -- wrap it so it is typeset.
+      if (/\\[A-Za-z]+/.test(t) && !/\\\(|\\\[/.test(t)) t = `\\(${t}\\)`;
+      return t;
+    };
+    const blocks = [];
+    (sections || []).forEach((sec) => {
+      if (!sec) return;
+      if (sec.type === "heading") blocks.push(`## ${stripLeadingHashes(sec.text)}`);
+      else if (sec.type === "subheading") blocks.push(`### ${stripLeadingHashes(sec.text)}`);
+      else if (sec.type === "paragraph") blocks.push(sec.text || "");
+      else if (sec.type === "bullets") blocks.push((sec.items || []).map((it) => `- ${it}`).join("\n"));
+      else if (sec.type === "table" && Array.isArray(sec.rows) && sec.rows.length > 0) {
+        const cols = Math.max(...sec.rows.map((r) => r.length));
+        const pad = (r) => Array.from({ length: cols }, (_, i) => cell(r[i]));
+        const lines = [`| ${pad(sec.rows[0]).join(" | ")} |`, `|${" --- |".repeat(cols)}`];
+        sec.rows.slice(1).forEach((r) => lines.push(`| ${pad(r).join(" | ")} |`));
+        blocks.push(lines.join("\n"));
+      }
+    });
+    return blocks.join("\n\n");
+  }
+
+  async function buildCreatePdfDoc(pdfData) {
+    await ensureJsPdfLoaded();
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ unit: "pt", format: "a4" });
+    const pageWidth = doc.internal.pageSize.getWidth();
+    const pageHeight = doc.internal.pageSize.getHeight();
+    const margin = 48;
+    const maxWidth = pageWidth - margin * 2;
+    let y = margin;
+    doc.setFontSize(20);
+    doc.setFont(undefined, "bold");
+    doc.splitTextToSize(stripPdfUnsupportedChars(pdfData.title || "Document"), maxWidth).forEach((l) => { doc.text(l, margin, y); y += 26; });
+    y += 8;
+    doc.setFont(undefined, "normal");
+    await renderMarkdownPdfBody(doc, createPdfSectionsToMarkdown(pdfData.sections), margin, y, maxWidth, margin, pageHeight);
+    return doc;
+  }
+
+  // Scripts jsPDF's built-in fonts cannot draw (Arabic, Hebrew, Indic, CJK...).
+  const PDF_NON_LATIN_PATTERN = /[\u0590-\u08FF\u0900-\u1CFF\u2E80-\uD7FF\uFB1D-\uFDFF\uFE70-\uFEFF]/;
+
+  function createPdfHasNonLatinText(pdfData) {
+    return PDF_NON_LATIN_PATTERN.test(JSON.stringify(pdfData || {}));
+  }
+
+  // For documents in a script jsPDF cannot draw, the PDF is made by the
+  // browser itself: the document is laid out as real HTML (the browser
+  // shapes Arabic and other scripts correctly, picks right-to-left
+  // direction per block, and KaTeX typesets the math) and the browser's
+  // own print-to-PDF produces a real, selectable-text PDF.
+  function printCreatePdfDocument(pdfData) {
+    const esc = (t) => escapeHtml(String(t == null ? "" : t));
+    const inline = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br>");
+    const fix = (t) => { // bare LaTeX in a cell -> delimited so KaTeX typesets it
+      t = String(t == null ? "" : t);
+      return (/\\[A-Za-z]+/.test(t) && !/\\\(|\\\[/.test(t)) ? `\\(${t}\\)` : t;
+    };
+    // Direction per block, decided from the text OUTSIDE math: dir="auto"
+    // looks at the first strong character, which for "m هي الكتلة" is the
+    // Latin "m" from a formula -- wrongly making an Arabic bullet LTR.
+    const RTL_CHARS = /[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/;
+    const dirOf = (t) => RTL_CHARS.test(String(t == null ? "" : t).replace(/\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)/g, "")) ? "rtl" : "ltr";
+    let html = `<h1 dir="${dirOf(pdfData.title)}">${esc(pdfData.title)}</h1>`;
+    (pdfData.sections || []).forEach((sec) => {
+      if (!sec) return;
+      if (sec.type === "heading") html += `<h2 dir="${dirOf(sec.text)}">${inline(stripLeadingHashes(sec.text))}</h2>`;
+      else if (sec.type === "subheading") html += `<h3 dir="${dirOf(sec.text)}">${inline(stripLeadingHashes(sec.text))}</h3>`;
+      else if (sec.type === "paragraph") {
+        // each blank-line-separated block (text or equation) is its own paragraph
+        String(sec.text == null ? "" : sec.text).split(/\n{2,}/).filter((part) => part.trim()).forEach((part) => {
+          const soloEquation = /^\s*\\\[[\s\S]*\\\]\s*$/.test(part);
+          html += `<p dir="${dirOf(part)}"${soloEquation ? ' style="text-align:center;"' : ""}>${inline(part)}</p>`;
+        });
+      }
+      else if (sec.type === "bullets") {
+        const itemsArr = sec.items || [];
+        html += `<ul dir="${dirOf(itemsArr.join(" "))}">${itemsArr.map((it) => `<li dir="${dirOf(it)}">${inline(it)}</li>`).join("")}</ul>`;
+      }
+      else if (sec.type === "table" && Array.isArray(sec.rows) && sec.rows.length) {
+        const rowHtml = (r, i) => `<tr>${r.map((c) => `<${i === 0 ? "th" : "td"} dir="${dirOf(c)}">${inline(fix(c))}</${i === 0 ? "th" : "td"}>`).join("")}</tr>`;
+        html += `<table dir="${dirOf(sec.rows[0].join(" "))}"><thead>${rowHtml(sec.rows[0], 0)}</thead><tbody>${sec.rows.slice(1).map((r, i) => rowHtml(r, i + 1)).join("")}</tbody></table>`;
+      }
+    });
+
+    const styleEl = document.createElement("style");
+    styleEl.id = "pdfPrintStyle";
+    styleEl.textContent = `
+      #pdfPrintRoot { position: absolute; left: -10000px; top: 0; width: 700px; }
+      /* Equations always read left-to-right, even inside an Arabic paragraph
+         (otherwise "v = d/t" is mirrored into "d/t = v"). */
+      #pdfPrintRoot .katex, #pdfPrintRoot .katex-display, #pdfPrintRoot .katex-html { direction: ltr !important; unicode-bidi: isolate; }
+      @media print {
+        body > *:not(#pdfPrintRoot) { display: none !important; }
+        #pdfPrintRoot { display: block !important; position: static !important; background: #fff; color: #000; font-family: "Segoe UI", Tahoma, Arial, "Noto Naskh Arabic", sans-serif; font-size: 12pt; line-height: 1.6; padding: 0; }
+        #pdfPrintRoot h1 { font-size: 20pt; margin: 0 0 14pt; }
+        #pdfPrintRoot h2 { font-size: 15pt; margin: 16pt 0 6pt; }
+        #pdfPrintRoot h3 { font-size: 13pt; margin: 12pt 0 4pt; }
+        #pdfPrintRoot p, #pdfPrintRoot li { margin: 4pt 0; }
+        #pdfPrintRoot table { border-collapse: collapse; width: 100%; margin: 8pt 0; }
+        #pdfPrintRoot th, #pdfPrintRoot td { border: 1px solid #444; padding: 5pt 7pt; }
+        #pdfPrintRoot th { background: #eee; }
+        #pdfPrintRoot thead { display: table-header-group; }
+        #pdfPrintRoot tr { break-inside: avoid; page-break-inside: avoid; }
+        #pdfPrintRoot h1, #pdfPrintRoot h2, #pdfPrintRoot h3 { break-after: avoid; page-break-after: avoid; }
+        @page { margin: 18mm; }
+      }`;
+    const root = document.createElement("div");
+    root.id = "pdfPrintRoot";
+    root.innerHTML = html;
+    document.head.appendChild(styleEl);
+    document.body.appendChild(root);
+    if (typeof renderMathInElement !== "undefined") {
+      try {
+        renderMathInElement(root, { delimiters: [{ left: "\\[", right: "\\]", display: true }, { left: "\\(", right: "\\)", display: false }], throwOnError: false });
+      } catch (err) { console.error("Math rendering for print failed:", err); }
+    }
+    const oldTitle = document.title;
+    document.title = (pdfData.title || "document").replace(/[\\/:*?"<>|]+/g, " ").trim() || "document";
+    const cleanup = () => {
+      window.removeEventListener("afterprint", cleanup);
+      document.title = oldTitle;
+      root.remove();
+      styleEl.remove();
+    };
+    window.addEventListener("afterprint", cleanup);
+    // Off-screen (not display:none) while waiting, so the math fonts
+    // actually load before the print preview is built.
+    const fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+    fontsReady.then(() => setTimeout(() => window.print(), 400));
+  }
+
+  function renderCreatedPdfs(scopeEl) {
+    const pdfDivs = scopeEl.querySelectorAll('.create-pdf:not([data-rendered="true"])');
+    pdfDivs.forEach((div) => {
+      // create_latex_pdf: the server already compiled a REAL PDF with LaTeX
+      // and sends it whole as base64 (data-compiled-pdf) -- nothing to
+      // build here, the card just downloads those exact bytes.
+      const compiledAttr = div.getAttribute("data-compiled-pdf");
+      if (compiledAttr) {
+        let compiled = null;
+        try { compiled = JSON.parse(compiledAttr); } catch (err) { console.error("Could not parse compiled PDF data:", err); }
+        if (!compiled || !compiled.base64Pdf) {
+          div.innerHTML = '<em style="opacity:0.7;">(The PDF could not be displayed.)</em>';
+          div.setAttribute("data-rendered", "true");
+          return;
+        }
+        const compiledTitle = compiled.title || "Document";
+        div.className = "create-pdf project-zip";
+        div.innerHTML = `
+          <div class="project-zip-header">
+            <span class="project-zip-title">${escapeHtmlAttr(compiledTitle)}</span>
+            <span class="project-zip-count">PDF</span>
+          </div>
+          <button class="project-zip-download-btn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Download PDF
+          </button>
+        `;
+        div.querySelector(".project-zip-download-btn").onclick = () => {
+          try {
+            const binary = atob(compiled.base64Pdf);
+            const bytes = new Uint8Array(binary.length);
+            for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+            downloadBlob(new Blob([bytes], { type: "application/pdf" }), filenameFromTitle(compiledTitle, "document", "pdf"));
+          } catch (err) {
+            console.error("Could not download the compiled PDF:", err);
+            alert("Could not download the PDF. Please try again.");
+          }
+        };
+        div.setAttribute("data-rendered", "true");
+        return;
+      }
+
+      let pdfData;
+      try {
+        pdfData = JSON.parse(div.getAttribute("data-pdf"));
+      } catch (err) {
+        console.error("Could not parse PDF data:", err);
+        div.innerHTML = '<em style="opacity:0.7;">(The PDF could not be displayed.)</em>';
+        div.setAttribute("data-rendered", "true");
+        return;
+      }
+      const title = (pdfData && pdfData.title) || "Document";
+      const sectionCount = Array.isArray(pdfData && pdfData.sections) ? pdfData.sections.length : 0;
+      if (sectionCount === 0) { div.remove(); return; }
+
+      div.className = "create-pdf project-zip"; // reuses the existing download-card styling
+      div.innerHTML = `
+        <div class="project-zip-header">
+          <span class="project-zip-title">${escapeHtmlAttr(title)}</span>
+          <span class="project-zip-count">PDF</span>
+        </div>
+        <button class="project-zip-download-btn">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span class="create-pdf-btn-label">Download PDF</span>
+        </button>
+      `;
+      const btn = div.querySelector(".project-zip-download-btn");
+      const label = div.querySelector(".create-pdf-btn-label");
+      btn.onclick = async () => {
+        if (btn.disabled) return;
+        btn.disabled = true;
+        label.textContent = "Preparing PDF...";
+        try {
+          if (createPdfHasNonLatinText(pdfData)) {
+            printCreatePdfDocument(pdfData); // in the print dialog choose "Save as PDF"
+          } else {
+            const doc = await buildCreatePdfDoc(pdfData);
+            doc.save(filenameFromTitle(title, "document", "pdf"));
+          }
+        } catch (err) {
+          console.error("Could not build the PDF:", err);
+          alert("Could not build the PDF. Please try again.");
+        } finally {
+          btn.disabled = false;
+          label.textContent = "Download PDF";
+        }
+      };
+      div.setAttribute("data-rendered", "true");
+    });
+  }
+
   function renderProjectZip(scopeEl) {
     const zipDivs = scopeEl.querySelectorAll('.project-zip:not([data-rendered="true"])');
     zipDivs.forEach((div) => {
@@ -9068,6 +9352,7 @@
       renderWebImages(textSpan);
       renderCodeBlocks(textSpan);
       renderProjectZip(textSpan);
+      renderCreatedPdfs(textSpan);
       renderMathInMessage(textSpan);
     }
 
@@ -10339,17 +10624,60 @@
     const items = e.clipboardData && e.clipboardData.items;
     if (!items) return;
 
+    // Any pasted FILE (image, Word, Excel, PDF, text, ... copied from
+    // Explorer/Finder or a screenshot) is attached, all of them.
+    const pastedFiles = [];
     for (const item of items) {
-      if (item.type.startsWith("image/")) {
-        e.preventDefault(); // stop the browser from also trying to paste raw image data as text
+      if (item.kind === "file") {
         const file = item.getAsFile();
-        if (file) attachImageFile(file);
-        return;
+        if (file) pastedFiles.push(file);
       }
     }
-    // No image or document marker found among the clipboard items --
+    // Copying text/cells from Word or Excel also puts a PICTURE of the
+    // selection on the clipboard -- when real text is present and the only
+    // files are images, paste the text normally instead of the picture.
+    const hasPastedText = !!(e.clipboardData.getData("text/plain") || "").trim();
+    const onlyImages = pastedFiles.every((f) => f.type.startsWith("image/"));
+    if (pastedFiles.length > 0 && !(hasPastedText && onlyImages)) {
+      e.preventDefault(); // stop the browser from also trying to paste raw file data as text
+      pastedFiles.forEach(routeAttachedFile);
+      return;
+    }
+    // No file or document marker found among the clipboard items --
     // do nothing special, let the browser's normal text paste behavior
     // proceed.
+  });
+
+  // Image paste for the School question box (Ctrl+V of a screenshot or
+  // copied image) -- the general chat input already does this above;
+  // this box is a separate persistent textarea, so it needs its own.
+  // Normal text paste is left untouched.
+  document.getElementById("schoolQuestionInput").addEventListener("paste", (e) => {
+    const items = e.clipboardData && e.clipboardData.items;
+    if (!items) return;
+    const imageFiles = [];
+    let documentFile = null; // the School question takes ONE document, so only the first non-image file is used
+    for (const item of items) {
+      if (item.kind !== "file") continue;
+      const file = item.getAsFile();
+      if (!file) continue;
+      if (file.type.startsWith("image/")) imageFiles.push(file);
+      else if (!documentFile && !file.type.startsWith("audio/")) documentFile = file;
+    }
+    if (imageFiles.length === 0 && !documentFile) return; // plain text paste -- leave alone
+    // Text copied from Word/Excel also carries a picture of the selection --
+    // when real text is present and there is no actual file, paste the text.
+    if (!documentFile && (e.clipboardData.getData("text/plain") || "").trim()) return;
+    e.preventDefault();
+    imageFiles.forEach((file) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        schoolWizard.attachedImages.push({ name: file.name || ("pasted-image-" + (schoolWizard.attachedImages.length + 1) + ".png"), data: reader.result });
+        showSchoolQuestionScreen();
+      };
+      reader.readAsDataURL(file);
+    });
+    if (documentFile) processSchoolDocumentFile(documentFile);
   });
 
   // Closes the attach popup menu on any click outside of it (the
