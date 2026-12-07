@@ -662,6 +662,11 @@ export const PRIVACY_LAW_WEEKLY_UPDATE_CHUNKS = [
 // ------------------------------------------------------------------
 export const CYBERSECURITY_DAILY_UPDATE_CHUNKS = [
   {
+    "id": "daily-2026-12-07-1",
+    "title": "[2026-12-07] [United States] Defense Critical Infrastructure Community Coordination Guide",
+    "text": "The Defense Critical Infrastructure Community Coordination Guide outlines strategies and best practices for enhancing coordination and collaboration between various stakeholders responsible for defending critical infrastructure in the United States. It aims to improve resilience and incident response capabilities within the defense sector. (Source: CISA (US), https://www.cisa.gov/resources-tools/resources/defense-critical-infrastructure-community-coordination-guide)"
+  },
+  {
     "id": "daily-2026-12-06-1",
     "title": "[2026-12-06] [United States] Defense Critical Infrastructure Community Coordination Guide",
     "text": "The Defense Critical Infrastructure Community Coordination Guide developed by CISA provides a framework for enhancing collaboration and coordination among stakeholders involved in the defense critical infrastructure sector. The guide aims to improve national security resilience by fostering better communication, planning, and response strategies. (Source: CISA (US), https://www.cisa.gov/resources-tools/resources/defense-critical-infrastructure-community-coordination-guide)"
