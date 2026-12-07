@@ -6944,7 +6944,7 @@
           (c) => `<option value="${escapeHtmlAttr(c)}"${cmmAssessment.entityName === c ? " selected" : ""}>${escapeHtml(c)}</option>`
         ).join("") +
         `</select>`
-      : `<input type="text" id="cmmEntityNameInput" class="cmm-form-textarea" style="min-height:auto;" placeholder="e.g. University of Oxford" value="${escapeHtmlAttr(cmmAssessment.entityName)}" oninput="cmmAssessment.entityName = this.value">`;
+      : `<input type="text" id="cmmEntityNameInput" class="cmm-form-textarea" style="min-height:auto;" placeholder="e.g. Ministry of Digital Affairs" value="${escapeHtmlAttr(cmmAssessment.entityName)}" oninput="cmmAssessment.entityName = this.value">`;
 
     showCmmFlowScreen(
       `<div class="models-card-title">${isCountry ? "What country is this assessment for?" : "What company/organization is this assessment for?"}</div>` +

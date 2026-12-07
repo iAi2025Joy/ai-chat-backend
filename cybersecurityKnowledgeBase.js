@@ -11,7 +11,7 @@
 // specific parts of the CMM actually relevant to each question.
 //
 // Source: Global Cyber Security Capacity Centre (GCSCC), University of
-// Oxford. https://gcscc.ox.ac.uk/the-cmm
+// (source) https://gcscc.ox.ac.uk/the-cmm
 //
 // NOTE: this covers the CMM's overview, structure, and all 23 Factors
 // across the 5 Dimensions with their real descriptions and Aspects --
@@ -127,7 +127,7 @@ export const CYBERSECURITY_CORE_KNOWLEDGE_CHUNKS = [
     id: "cmm-overview",
     title: "What the CMM is",
     text:
-      "The Cybersecurity Capacity Maturity Model for Nations (CMM) is a framework developed by the Global Cyber Security Capacity Centre (GCSCC) at the University of Oxford. It helps nations understand what works, what does not work, and why, across all areas of cybersecurity capacity, so governments and enterprises can adopt policies and make investments that significantly enhance safety and security in cyberspace while respecting human rights such as privacy and freedom of expression. Since 2015 the GCSCC has completed more than 120 CMM reviews in more than 85 countries. The CMM 2021 Edition is the first revision since the 2016 edition, developed through global consultation with the GCSCC Expert Advisory Panel, regional and implementation partners, and experts from academia, international organisations, governments, the private sector, and civil society.",
+      "The Cybersecurity Capacity Maturity Model for Nations (CMM) is a framework developed by the Global Cyber Security Capacity Centre (GCSCC). It helps nations understand what works, what does not work, and why, across all areas of cybersecurity capacity, so governments and enterprises can adopt policies and make investments that significantly enhance safety and security in cyberspace while respecting human rights such as privacy and freedom of expression. Since 2015 the GCSCC has completed more than 120 CMM reviews in more than 85 countries. The CMM 2021 Edition is the first revision since the 2016 edition, developed through global consultation with the GCSCC Expert Advisory Panel, regional and implementation partners, and experts from academia, international organisations, governments, the private sector, and civil society.",
   },
   {
     id: "cmm-review-process",
@@ -199,7 +199,7 @@ export const CYBERSECURITY_CORE_KNOWLEDGE_CHUNKS = [
     id: "gcscc-about",
     title: "About the GCSCC",
     text:
-      "The Global Cyber Security Capacity Centre (GCSCC) is a programme of the Oxford Martin School, based at the Department of Computer Science, University of Oxford. It is a leading international centre for research on efficient and effective cybersecurity capacity-building, aiming to increase the scale, pace, quality, and impact of capacity-building initiatives worldwide through a comprehensive and nuanced understanding of the cybersecurity capacity landscape. The GCSCC's goal is for its knowledge and research to help nations improve their cybersecurity capacities in a systematic, substantive way, promoting an innovative cyberspace in support of well-being, human rights, and prosperity for all.",
+      "The Global Cyber Security Capacity Centre (GCSCC) is an international research centre. It is a leading international centre for research on efficient and effective cybersecurity capacity-building, aiming to increase the scale, pace, quality, and impact of capacity-building initiatives worldwide through a comprehensive and nuanced understanding of the cybersecurity capacity landscape. The GCSCC's goal is for its knowledge and research to help nations improve their cybersecurity capacities in a systematic, substantive way, promoting an innovative cyberspace in support of well-being, human rights, and prosperity for all.",
   },
   // ------------------------------------------------------------------
   // FOUNDATIONAL PRIVACY LAW AND AI GOVERNANCE CONTENT -- per explicit

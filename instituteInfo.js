@@ -11,13 +11,13 @@
 
 export const instituteData = {
   founders:
-    "The Institute of AI (iAi) was founded by Prof. Wael Albayaydh from the University of Oxford and Prof. Ivan Flechais from the University of Oxford.",
+    "The Institute of AI (iAi) is an AI research and innovation institute. GARNET was developed by the Institute of AI.",
   mission:
     "At the Institute of AI, we are committed to advancing artificial intelligence by fostering strong connections with premier research institutions and technology companies. Our mission is to unlock AI's potential across all sectors by identifying, incubating, and transforming innovative AI projects into revenue-generating ventures.",
   vision:
     "Our vision is to lead the AI revolution by delivering transformative value and positioning the Institute as a world leader in AI innovation.",
   location:
-    "The Institute of AI is headquartered in Oxfordshire, United Kingdom, with plans to open offices in San Francisco and other global locations.",
+    "The Institute of AI is headquartered in the United Kingdom, with plans to open offices in San Francisco and other global locations.",
   services:
     "The Institute of AI provides expertise and support across multiple domains:\n- AI in Predictive Analytics\n- Fintech\n- Marketing\n- Automation\n- Robotics\n- Smart Homes\n- Cybersecurity\n- Agriculture\n- Education\n- Cryptography & Blockchain",
   about:
