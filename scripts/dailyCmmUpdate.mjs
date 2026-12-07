@@ -51,7 +51,6 @@ const CURATED_SOURCES = [
   // thin/empty for the News section specifically -- if so, that's the
   // next real clue (means News isn't promoted, or needs an actual
   // Views-based feed display), not a sign this fix was wrong.
-  { name: "GCSCC", url: "https://gcscc.ox.ac.uk/rss.xml" },
   // Confirmed real via ENISA's own official RSS listing page
   // (enisa.europa.eu/rss-feeds) -- the original guess had the wrong
   // path structure entirely.

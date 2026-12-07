@@ -11,7 +11,7 @@
 // specific parts of the CMM actually relevant to each question.
 //
 // Source: Global Cyber Security Capacity Centre (GCSCC), University of
-// (source) https://gcscc.ox.ac.uk/the-cmm
+// (source) GCSCC CMM documentation
 //
 // NOTE: this covers the CMM's overview, structure, and all 23 Factors
 // across the 5 Dimensions with their real descriptions and Aspects --
@@ -133,7 +133,7 @@ export const CYBERSECURITY_CORE_KNOWLEDGE_CHUNKS = [
     id: "cmm-review-process",
     title: "How a national CMM review works",
     text:
-      "A CMM review of a country involves data-gathering by a team of researchers who carry out in-country stakeholder consultation and desk research. The output is an evidence-based report that benchmarks the maturity of a country's cybersecurity capacity, details a pragmatic set of actions to address maturity gaps, and identifies priorities for investment and future capacity-building based on the country's specific needs. According to an independent study commissioned by the UK Foreign, Commonwealth and Development Office, benefits of a CMM review include increased cybersecurity awareness within government, networking and collaboration with business and civil society, enhanced internal credibility of the cybersecurity agenda, clearer roles and responsibilities, evidence to support increased funding, and a foundation for national strategy and policy development. More information on CMM review methodology and exemplary reports is available at https://gcscc.ox.ac.uk/the-cmm.",
+      "A CMM review of a country involves data-gathering by a team of researchers who carry out in-country stakeholder consultation and desk research. The output is an evidence-based report that benchmarks the maturity of a country's cybersecurity capacity, details a pragmatic set of actions to address maturity gaps, and identifies priorities for investment and future capacity-building based on the country's specific needs. According to an independent study commissioned by the UK Foreign, Commonwealth and Development Office, benefits of a CMM review include increased cybersecurity awareness within government, networking and collaboration with business and civil society, enhanced internal credibility of the cybersecurity agenda, clearer roles and responsibilities, evidence to support increased funding, and a foundation for national strategy and policy development. More information on CMM review methodology and exemplary reports is available from the GCSCC.",
   },
   {
     id: "cmm-five-dimensions",
