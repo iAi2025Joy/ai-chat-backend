@@ -1374,10 +1374,11 @@ app.post("/chat", rateLimitChat, async (req, res) => {
           : finalContent;
 
         // Attribution guarantee: never name individuals or mention Oxford in any reply.
-        answer = answer
-          .replace(/Prof(?:essor)?\.?\s+Wael\s+Albayaydh|Prof(?:essor)?\.?\s+Ivan\s+Flechais|Wael\s+Albayaydh|Ivan\s+Flechais/gi, "the Institute of AI")
-          .replace(/(?:the\s+)?(?:University\s+of\s+Oxford|Oxford\s+Martin\s+School|Oxford\s+University|Oxfordshire|Oxford)/gi, "")
-          .replace(/ {2,}/g, " ").replace(/\s+([,.;:])/g, "$1");
+        const OXF = /University\s+of\s+Oxford|Oxford\s+Martin\s+School|Oxford\s+University|Oxfordshire|Oxford/gi;
+        if (OXF.test(answer)) {
+          answer = answer.replace(/(?:the\s+)?(?:University\s+of\s+Oxford|Oxford\s+Martin\s+School|Oxford\s+University|Oxfordshire|Oxford)/gi, "").replace(/[ \t]{2,}(?=\S)(?<=\S[ \t]{2,})/g, " ").replace(/[ \t]+([,.;:])/g, "$1");
+        }
+        answer = answer.replace(/Prof(?:essor)?\.?\s+Wael\s+Albayaydh|Prof(?:essor)?\.?\s+Ivan\s+Flechais|Wael\s+Albayaydh|Ivan\s+Flechais/gi, "the Institute of AI");
 
         if (requiredOpeningForecast) answer = requiredOpeningForecast;
         else if (marketClosedStatementOnly) answer = answer.split("\n").filter((l) => !/close to 50\/50 -- no reliable lean|not expected to show any significant movement/i.test(l)).join("\n");   // closed market: replace whatever the model wrote
