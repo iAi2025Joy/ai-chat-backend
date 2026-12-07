@@ -243,6 +243,41 @@ export const CYBERSECURITY_CORE_KNOWLEDGE_CHUNKS = [
 // ------------------------------------------------------------------
 export const PRIVACY_LAW_WEEKLY_UPDATE_CHUNKS = [
   {
+    "id": "privacy-weekly-2026-12-07-1",
+    "title": "[2026-12-07] [United States] [United States] FPF Submits Comments to Inform Colorado Automated Decision-Making (ADM) Act Rulemaking",
+    "text": "The Future of Privacy Forum (FPF) has submitted comments to assist in the rulemaking process of Colorado's Automated Decision-Making (ADM) Act. This act aims to address concerns regarding algorithmic accountability and the use of automation in decision-making processes. (Source: Future of Privacy Forum, https://fpf.org/blog/fpf-submits-comments-to-inform-colorado-automated-decision-making-adm-act-rulemaking/)"
+  },
+  {
+    "id": "privacy-weekly-2026-12-07-2",
+    "title": "[2026-12-07] [United States] [United States] California and New York Take Diverging Paths in Second Wave of Chatbot Regulations",
+    "text": "California and New York are moving forward with distinct regulatory approaches to chatbot technology. The article explores how California's regulations may differ from those in New York, reflecting the broader implications of these developments for AI governance and user privacy. (Source: Future of Privacy Forum, https://fpf.org/blog/back-in-the-chat-california-and-new-york-take-diverging-paths-in-second-wave-of-chatbot-regulations/)"
+  },
+  {
+    "id": "privacy-weekly-2026-12-07-3",
+    "title": "[2026-12-07] [Global] AI Hallucination Goes to Court: A Global Mapping of Emerging Legal Issues",
+    "text": "The article discusses the legal challenges arising from AI hallucinations, which refer to instances where AI systems generate false or misleading information. It provides a global overview of how different legal systems are addressing these issues and highlights emerging legal frameworks and considerations related to accountability and governance in AI technologies. (Source: Future of Privacy Forum, https://fpf.org/blog/ai-hallucination-goes-to-court-a-global-mapping-of-emerging-legal-issues/)"
+  },
+  {
+    "id": "privacy-weekly-2026-12-07-4",
+    "title": "[2026-12-07] [United States] [United States] New California Law on Lawyer Use of Generative AI",
+    "text": "California has enacted a new law governing the use of generative AI by lawyers, aimed at establishing ethical guidelines and ensuring compliance with existing data protection standards. Additionally, a recent ruling in Connecticut addresses issues related to prompt injection in AI systems. (Source: Norton Rose Fulbright -- Data Protection Report, https://www.dataprotectionreport.com/2026/10/new-california-law-on-lawyer-use-of-generative-ai-and-connecticut-prompt-injection-ruling/)"
+  },
+  {
+    "id": "privacy-weekly-2026-12-07-5",
+    "title": "[2026-12-07] [United States] [United States] CIPA Legislation Enacted",
+    "text": "The recently enacted CIPA legislation introduces new provisions for the protection of children's data online. This law aims to enhance privacy protections and regulate data collection practices directed at minors. (Source: Norton Rose Fulbright -- Data Protection Report, https://www.dataprotectionreport.com/2026/10/cipa-legislation-enacted/)"
+  },
+  {
+    "id": "privacy-weekly-2026-12-07-6",
+    "title": "[2026-12-07] [United States] [United States] CalPrivacy Fines Data Brokers, Colorado Proposes New AI Regulations",
+    "text": "Recent updates highlight California's CalPrivacy law imposing fines on data brokers for non-compliance, while Colorado is moving forward with proposed regulations aimed at artificial intelligence usage. These developments reflect ongoing efforts to enhance data protection and govern AI practices in the U.S. (Source: Norton Rose Fulbright -- Data Protection Report, https://www.dataprotectionreport.com/2026/09/internet-privacy-updates-calprivacy-fines-data-brokers-colorado-proposes-new-ai-regulations/)"
+  },
+  {
+    "id": "privacy-weekly-2026-12-07-7",
+    "title": "[2026-12-07] [United States] [United States] NYDFS Levies $250,000 Fine on Licensee for Inadequate Cyber Risk Assessment",
+    "text": "The New York State Department of Financial Services (NYDFS) has imposed a $250,000 fine on a licensee due to inadequate cyber risk assessments. This enforcement action highlights the regulatory expectations for financial institutions to assess and manage cyber risks effectively. (Source: Norton Rose Fulbright -- Data Protection Report, https://www.dataprotectionreport.com/2026/08/nydfs-levies-250000-fine-on-licensee-for-inadequate-cyber-risk-assessment/)"
+  },
+  {
     "id": "privacy-weekly-2026-11-30-1",
     "title": "[2026-11-30] [United States] [United States] FPF Submits Comments on Colorado ADM Act Rulemaking",
     "text": "The Future of Privacy Forum has submitted comments to inform the rulemaking process for Colorado's Automated Decision-Making Act. This submission aims to influence the development of regulations governing automated decision-making practices in the state. (Source: Future of Privacy Forum, https://fpf.org/blog/fpf-submits-comments-to-inform-colorado-automated-decision-making-adm-act-rulemaking/)"
@@ -606,41 +641,6 @@ export const PRIVACY_LAW_WEEKLY_UPDATE_CHUNKS = [
     "id": "privacy-weekly-2026-10-05-3",
     "title": "[2026-10-05] [United States] [United States] New Jersey Becomes Third State to Regulate Data-Driven Pricing",
     "text": "New Jersey has joined two other states in implementing regulations on data-driven pricing. This move signifies a growing trend across the United States aimed at increasing transparency and fairness in how companies utilize consumer data for pricing strategies. (Source: Future of Privacy Forum, https://fpf.org/blog/clean-up-on-aisle-three-new-jersey-becomes-third-state-to-regulate-data-driven-pricing-this-year/)"
-  },
-  {
-    "id": "privacy-weekly-2026-10-05-4",
-    "title": "[2026-10-05] [United States] [United States] A New Design Code Takes Root in the Garden State",
-    "text": "The blog discusses the implementation of a new design code in New Jersey that aims to enhance data privacy protections for users, particularly children. It outlines how this code is intended to influence the design of online products and services to prioritize user privacy. (Source: Future of Privacy Forum, https://fpf.org/blog/a-new-design-code-takes-root-in-the-garden-state/)"
-  },
-  {
-    "id": "privacy-weekly-2026-10-05-5",
-    "title": "[2026-10-05] [United States] [United States] CalPrivacy Fines Data Brokers, Colorado Proposes New AI Regulations",
-    "text": "The California Privacy Rights Agency has imposed fines on data brokers for violations of CalPrivacy, while Colorado is in the process of proposing new regulations regarding artificial intelligence. These developments highlight ongoing initiatives in the U.S. to strengthen data protection and govern AI practices. (Source: Norton Rose Fulbright -- Data Protection Report, https://www.dataprotectionreport.com/2026/09/internet-privacy-updates-calprivacy-fines-data-brokers-colorado-proposes-new-ai-regulations/)"
-  },
-  {
-    "id": "privacy-weekly-2026-10-05-6",
-    "title": "[2026-10-05] [United States] [United States] NYDFS levies $250,000 fine on licensee for inadequate cyber risk assessment",
-    "text": "The New York Department of Financial Services (NYDFS) has imposed a $250,000 fine on a licensee due to its failure to perform an adequate cyber risk assessment. This enforcement action highlights the regulatory scrutiny on financial institutions in relation to their cybersecurity practices. (Source: Norton Rose Fulbright -- Data Protection Report, https://www.dataprotectionreport.com/2026/08/nydfs-levies-250000-fine-on-licensee-for-inadequate-cyber-risk-assessment/)"
-  },
-  {
-    "id": "privacy-weekly-2026-10-05-7",
-    "title": "[2026-10-05] [European Union] [European Union] The EU AI Act – when does it become enforceable now?",
-    "text": "The article discusses the enforcement timeline of the EU AI Act, a significant regulatory framework aimed at governing artificial intelligence in the European Union. It provides insights into when the provisions of the Act are expected to come into effect and the implications for AI governance within member states. (Source: Norton Rose Fulbright -- Data Protection Report, https://www.dataprotectionreport.com/2026/07/the-eu-ai-act-when-does-it-become-enforceable-now/)"
-  },
-  {
-    "id": "privacy-weekly-2026-10-05-8",
-    "title": "[2026-10-05] [United States] [United States] Rhode Island’s New AI and Healthcare Privacy Law",
-    "text": "Rhode Island has enacted a new law that addresses the intersection of artificial intelligence and healthcare privacy. This legislation aims to establish guidelines for the use of AI in the healthcare sector, ensuring that privacy protections are maintained as technology evolves. (Source: Norton Rose Fulbright -- Data Protection Report, https://www.dataprotectionreport.com/2026/07/rhode-islands-new-ai-and-healthcare-privacy-law/)"
-  },
-  {
-    "id": "privacy-weekly-2026-10-05-9",
-    "title": "[2026-10-05] [Spain] [Spain] Record €18m fine for an IT service provider to the aviation sector – reuse of customer data",
-    "text": "Amadeus, an IT service provider for the aviation sector, has been fined €18 million by the Spanish data protection agency for violations of GDPR related to the unauthorized use of traveller data. This decision highlights the importance of obtaining consent for data usage in compliance with data protection regulations. (Source: Norton Rose Fulbright -- Data Protection Report, https://www.dataprotectionreport.com/2026/06/record-e18m-fine-for-amadeus-from-spanish-data-protection-agency-for-gdpr-violations-related-to-use-of-traveller-data-without-consent/)"
-  },
-  {
-    "id": "privacy-weekly-2026-09-28-1",
-    "title": "[2026-09-28] [Global] New FPF Report Analyzes the Rise in Chatbot Legislation & What’s Ahead",
-    "text": "The Future of Privacy Forum has released a report discussing the increasing number of legislative measures aimed at regulating chatbots. The report examines the current landscape of chatbot legislation and anticipates future developments in this area. (Source: Future of Privacy Forum, https://fpf.org/press-releases/new-fpf-report-analyzes-the-rise-in-chatbot-legislation-whats-ahead/)"
   }
 ];
 
