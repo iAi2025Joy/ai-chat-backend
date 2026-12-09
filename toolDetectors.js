@@ -77,6 +77,12 @@ export function detectForcedPredictionTool(message) {
   // search for this exact pattern.
   if (isLongHorizonHistoricalQuery(text)) return null;
 
+  // Bitcoin: a price/outlook question about Bitcoin MUST use the live tool (without this, the model answered from memory
+  // or stale search snippets and quoted a wrong price). News-only questions fall through to the normal flow.
+  if (/\bbitcoin\b|\bbtc\b|بيتكوين|بتكوين/i.test(text) && !/\bgold\b|\boil\b|\bwti\b|\bcrude\b|ذهب|نفط/i.test(text)
+      !/\bnews\b|article|headline|\bwhy\b|explain|invent|mining|wallet|blockchain|tax|\bbuy\b|\bsell\b/i.test(text) &&
+      /price|prediction|predict|forecast|worth|cost|value|rate|how much|now|today|current|live|range|direction|going|trading|outlook|up or down|higher|lower|سعر|كم|\bpre[cç]o\b|\bprix\b|\bpreis\b|\bprecio\b|\bprezzo\b/i.test(text)) return "get_bitcoin_prediction";
+
   if (/\bgold\b|ذهب|\boro\b|\bouro\b|\bgoud\b|prix de l'or|cours de l'or|marché de l'or/i.test(text)) return "get_gold_prediction";
   if (/\boil\b|\bwti\b|\bcrude\b|نفط|بترول|\bpetróleo\b|\bpetrolio\b|\bpétrole\b|\bbrut\b|\bolie\b|\böl\b/i.test(text)) return "get_oil_prediction";
   if (/\bdxy\b|\bdollar index\b|\bfed(eral)?\s*(funds\s*)?rate\b|\binterest rate\b|دولار|سعر الفائدة|الفيدرالي|مؤشر الدولار|tasa de interés|índice dólar|taux d'intérêt|indice dollar|tasso di interesse|taxa de juros|zinssatz|leitzins|rentetarief/i.test(text)) return "get_dxy_prediction";
