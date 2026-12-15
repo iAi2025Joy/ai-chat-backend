@@ -662,6 +662,11 @@ export const PRIVACY_LAW_WEEKLY_UPDATE_CHUNKS = [
 // ------------------------------------------------------------------
 export const CYBERSECURITY_DAILY_UPDATE_CHUNKS = [
   {
+    "id": "daily-2026-12-15-1",
+    "title": "[2026-12-15] [United States] G7 Cybersecurity Working Group Statement on Strengthening Small and Medium-Sized Enterprises’ Cybersecurity Capabilities",
+    "text": "The G7 Cybersecurity Working Group has released a statement focusing on the need to enhance cybersecurity capabilities for small and medium-sized enterprises (SMEs). This initiative aims to improve resilience against cyber threats and foster a culture of security awareness within these organizations. (Source: CISA (US), https://www.cisa.gov/resources-tools/resources/g7-cybersecurity-working-group-statement-strengthening-small-and-medium-sized-enterprises)"
+  },
+  {
     "id": "daily-2026-12-07-1",
     "title": "[2026-12-07] [United States] Defense Critical Infrastructure Community Coordination Guide",
     "text": "The Defense Critical Infrastructure Community Coordination Guide outlines strategies and best practices for enhancing coordination and collaboration between various stakeholders responsible for defending critical infrastructure in the United States. It aims to improve resilience and incident response capabilities within the defense sector. (Source: CISA (US), https://www.cisa.gov/resources-tools/resources/defense-critical-infrastructure-community-coordination-guide)"
