@@ -243,6 +243,36 @@ export const CYBERSECURITY_CORE_KNOWLEDGE_CHUNKS = [
 // ------------------------------------------------------------------
 export const PRIVACY_LAW_WEEKLY_UPDATE_CHUNKS = [
   {
+    "id": "privacy-weekly-2026-12-15-1",
+    "title": "[2026-12-15] FPF Releases Third Annual Report on the State Comprehensive Privacy Law Landscape",
+    "text": "The Future of Privacy Forum has published its third annual report analyzing the current landscape of comprehensive privacy laws in the United States. The report aims to provide insights into the development and implications of various state privacy regulations. (Source: Future of Privacy Forum, https://fpf.org/blog/fpf-releases-third-annual-report-on-the-state-comprehensive-privacy-law-landscape/)"
+  },
+  {
+    "id": "privacy-weekly-2026-12-15-2",
+    "title": "[2026-12-15] [United States] [United States] FPF Submits Comments on Colorado Automated Decision-Making Act",
+    "text": "The Future of Privacy Forum (FPF) has submitted comments aimed at shaping the rulemaking process for Colorado's Automated Decision-Making (ADM) Act. This act seeks to establish guidelines and accountability for automated decisions made by organizations in Colorado. (Source: Future of Privacy Forum, https://fpf.org/blog/fpf-submits-comments-to-inform-colorado-automated-decision-making-adm-act-rulemaking/)"
+  },
+  {
+    "id": "privacy-weekly-2026-12-15-3",
+    "title": "[2026-12-15] [United States] [United States] NYDFS Imposes $4.75M and $2M Fines",
+    "text": "The New York Department of Financial Services (NYDFS) has recently imposed fines of $4.75 million and $2 million on organizations for failing to adhere to data protection policies. This action underscores the necessity for compliance beyond mere policy formulation, emphasizing active enforcement and accountability in data governance. (Source: Norton Rose Fulbright -- Data Protection Report, https://www.dataprotectionreport.com/2026/12/policies-are-not-enough-recent-nydfs-4-75-m-and-2m-fines/)"
+  },
+  {
+    "id": "privacy-weekly-2026-12-15-4",
+    "title": "[2026-12-15] [United States] [United States] New California Law on Lawyer Use of Generative AI",
+    "text": "California has enacted a new law regulating the use of generative AI by lawyers, aiming to address ethical considerations in legal practice. Additionally, a ruling in Connecticut regarding prompt injection raises questions about the accountability of AI-generated outputs. (Source: Norton Rose Fulbright -- Data Protection Report, https://www.dataprotectionreport.com/2026/10/new-california-law-on-lawyer-use-of-generative-ai-and-connecticut-prompt-injection-ruling/)"
+  },
+  {
+    "id": "privacy-weekly-2026-12-15-5",
+    "title": "[2026-12-15] [United States] [United States] CIPA Legislation Enacted",
+    "text": "The CIPA legislation has been enacted, establishing new guidelines and compliance requirements for data privacy within the United States. This legislation is expected to enhance the protection of personal data and create more accountability for entities handling sensitive information. (Source: Norton Rose Fulbright -- Data Protection Report, https://www.dataprotectionreport.com/2026/10/cipa-legislation-enacted/)"
+  },
+  {
+    "id": "privacy-weekly-2026-12-15-6",
+    "title": "[2026-12-15] [California] CalPrivacy Fines Data Brokers; [Colorado] Proposal for New AI Regulations",
+    "text": "California's CalPrivacy has imposed fines on data brokers for privacy violations. Additionally, Colorado is proposing new regulations focused on artificial intelligence governance to enhance privacy protections. (Source: Norton Rose Fulbright -- Data Protection Report, https://www.dataprotectionreport.com/2026/09/internet-privacy-updates-calprivacy-fines-data-brokers-colorado-proposes-new-ai-regulations/)"
+  },
+  {
     "id": "privacy-weekly-2026-12-07-1",
     "title": "[2026-12-07] [United States] [United States] FPF Submits Comments to Inform Colorado Automated Decision-Making (ADM) Act Rulemaking",
     "text": "The Future of Privacy Forum (FPF) has submitted comments to assist in the rulemaking process of Colorado's Automated Decision-Making (ADM) Act. This act aims to address concerns regarding algorithmic accountability and the use of automation in decision-making processes. (Source: Future of Privacy Forum, https://fpf.org/blog/fpf-submits-comments-to-inform-colorado-automated-decision-making-adm-act-rulemaking/)"
@@ -611,36 +641,6 @@ export const PRIVACY_LAW_WEEKLY_UPDATE_CHUNKS = [
     "id": "privacy-weekly-2026-10-12-6",
     "title": "[2026-10-12] [United States] [United States] NYDFS Fines Licensee for Inadequate Cyber Risk Assessment",
     "text": "The New York Department of Financial Services (NYDFS) has imposed a $250,000 fine on a licensed entity for failing to conduct adequate cyber risk assessments. This enforcement action highlights the importance of compliance with cybersecurity regulations in the financial sector. (Source: Norton Rose Fulbright -- Data Protection Report, https://www.dataprotectionreport.com/2026/08/nydfs-levies-250000-fine-on-licensee-for-inadequate-cyber-risk-assessment/)"
-  },
-  {
-    "id": "privacy-weekly-2026-10-12-7",
-    "title": "[2026-10-12] [EU] [EU] The EU AI Act – when does it become enforceable now?",
-    "text": "The article discusses the enforceability timeline of the EU AI Act, outlining the key dates and implications for stakeholders involved in artificial intelligence development and deployment within the EU. (Source: Norton Rose Fulbright -- Data Protection Report, https://www.dataprotectionreport.com/2026/07/the-eu-ai-act-when-does-it-become-enforceable-now/)"
-  },
-  {
-    "id": "privacy-weekly-2026-10-12-8",
-    "title": "[2026-10-12] [United States] [United States] Rhode Island’s New AI and Healthcare Privacy Law",
-    "text": "Rhode Island has enacted a new law focusing on AI and healthcare privacy, aiming to enhance data protection within the healthcare sector specifically related to AI applications. This legislation addresses concerns surrounding the use of AI in patient data handling and emphasizes the importance of privacy in healthcare. (Source: Norton Rose Fulbright -- Data Protection Report, https://www.dataprotectionreport.com/2026/07/rhode-islands-new-ai-and-healthcare-privacy-law/)"
-  },
-  {
-    "id": "privacy-weekly-2026-10-12-9",
-    "title": "[2026-10-12] [Spain] [Spain] Record €18m Fine for GDPR Violations by IT Provider",
-    "text": "An IT service provider to the aviation sector has been fined €18 million by the Spanish Data Protection Agency for GDPR violations. The fine was imposed for the reuse of customer data without obtaining proper consent. (Source: Norton Rose Fulbright -- Data Protection Report, https://www.dataprotectionreport.com/2026/06/record-e18m-fine-for-amadeus-from-spanish-data-protection-agency-for-gdpr-violations-related-to-use-of-traveller-data-without-consent/)"
-  },
-  {
-    "id": "privacy-weekly-2026-10-05-1",
-    "title": "[2026-10-05] [Global] New FPF Report Analyzes the Rise in Chatbot Legislation",
-    "text": "The Future of Privacy Forum has released a report examining the increase in legislation surrounding chatbots and discusses anticipated future developments in this area. The report highlights how various jurisdictions are approaching regulations for chatbot technology, reflecting broader themes in privacy and data governance. (Source: Future of Privacy Forum, https://fpf.org/press-releases/new-fpf-report-analyzes-the-rise-in-chatbot-legislation-whats-ahead/)"
-  },
-  {
-    "id": "privacy-weekly-2026-10-05-2",
-    "title": "[2026-10-05] [United States] [United States] Updating the Delaware Personal Data Privacy Act",
-    "text": "Delaware has made amendments to its Personal Data Privacy Act, reflecting an ongoing trend among states in the U.S. to enhance data privacy protections. This update aims to strengthen privacy rights for consumers and improve compliance for businesses handling personal data. (Source: Future of Privacy Forum, https://fpf.org/blog/updating-the-delaware-personal-data-privacy-act-the-first-state-becomes-the-latest-to-get-a-privacy-refresh/)"
-  },
-  {
-    "id": "privacy-weekly-2026-10-05-3",
-    "title": "[2026-10-05] [United States] [United States] New Jersey Becomes Third State to Regulate Data-Driven Pricing",
-    "text": "New Jersey has joined two other states in implementing regulations on data-driven pricing. This move signifies a growing trend across the United States aimed at increasing transparency and fairness in how companies utilize consumer data for pricing strategies. (Source: Future of Privacy Forum, https://fpf.org/blog/clean-up-on-aisle-three-new-jersey-becomes-third-state-to-regulate-data-driven-pricing-this-year/)"
   }
 ];
 
