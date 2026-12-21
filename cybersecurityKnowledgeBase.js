@@ -243,6 +243,46 @@ export const CYBERSECURITY_CORE_KNOWLEDGE_CHUNKS = [
 // ------------------------------------------------------------------
 export const PRIVACY_LAW_WEEKLY_UPDATE_CHUNKS = [
   {
+    "id": "privacy-weekly-2026-12-21-1",
+    "title": "[2026-12-21] [USA] New FPF Report Examines State AI Legislative Landscape & What’s Ahead in 2027",
+    "text": "The Future of Privacy Forum released a new report analyzing the current landscape of state-level AI legislation in the USA and projecting developments anticipated by 2027. The report highlights key trends and challenges associated with AI legislation, aiming to inform policymakers and stakeholders. (Source: Future of Privacy Forum, https://fpf.org/press-releases/new-fpf-report-examines-state-ai-legislative-landscape-whats-ahead-in-2027/)"
+  },
+  {
+    "id": "privacy-weekly-2026-12-21-2",
+    "title": "[2026-12-21] [EU] [EU] Data Protection and Minor Protection in the KIDS Act",
+    "text": "The article discusses the intersection of data protection and the protection of minors in the context of the EU KIDS Act. It examines how this legislation aims to balance safeguarding children's privacy while allowing for data processing in a way that respects their rights. (Source: Future of Privacy Forum, https://fpf.org/blog/rock-paper-privacy-when-data-protection-meets-minor-protection-in-the-eu-kids-act/)"
+  },
+  {
+    "id": "privacy-weekly-2026-12-21-3",
+    "title": "[2026-12-21] [USA] The State of State AI: Legislative Approaches to AI in 2026",
+    "text": "The article discusses various state-level legislative approaches to artificial intelligence in the United States as it looks toward 2026. It examines how different states are crafting laws and policies to regulate the use of AI, reflecting a growing focus on governance and ethical considerations in AI development. (Source: Future of Privacy Forum, https://fpf.org/blog/the-state-of-state-ai-legislative-approaches-to-ai-in-2026/)"
+  },
+  {
+    "id": "privacy-weekly-2026-12-21-4",
+    "title": "[2026-12-21] [Latin America] [Latin America] FPF Releases Report on Emerging Trends for Data Protection Enforcement",
+    "text": "The Future of Privacy Forum has published a report analyzing emerging trends in data protection enforcement across Latin America. The report highlights key developments and challenges in data privacy laws in the region, providing insights into the evolving enforcement landscape. (Source: Future of Privacy Forum, https://fpf.org/blog/fpf-releases-report-on-emerging-trends-for-data-protection-enforcement-in-latin-america/)"
+  },
+  {
+    "id": "privacy-weekly-2026-12-21-5",
+    "title": "[2026-12-21] [United States] [United States] NYDFS Imposes $4.75M and $2M Fines",
+    "text": "The New York Department of Financial Services (NYDFS) recently imposed fines totaling $6.75 million on two companies for failing to comply with data protection regulations. The fines highlight the importance of not just having policies in place but also actively implementing and adhering to them. (Source: Norton Rose Fulbright -- Data Protection Report, https://www.dataprotectionreport.com/2026/12/policies-are-not-enough-recent-nydfs-4-75-m-and-2m-fines/)"
+  },
+  {
+    "id": "privacy-weekly-2026-12-21-6",
+    "title": "[2026-12-21] [United States] [United States] New California Law on Lawyer Use of Generative AI and Connecticut Prompt Injection Ruling",
+    "text": "California has enacted a new law that regulates how lawyers can utilize generative AI in their practice. Meanwhile, a Connecticut court has issued a ruling related to prompt injection in AI systems, signifying important developments in the intersection of law and AI technology. (Source: Norton Rose Fulbright -- Data Protection Report, https://www.dataprotectionreport.com/2026/10/new-california-law-on-lawyer-use-of-generative-ai-and-connecticut-prompt-injection-ruling/)"
+  },
+  {
+    "id": "privacy-weekly-2026-12-21-7",
+    "title": "[2026-12-21] [United States] [United States] CIPA Legislation Enacted",
+    "text": "The recently enacted Children and Information Protection Act (CIPA) establishes new privacy protections for children's data in the United States. This legislation aims to enhance data security measures and impose stricter compliance requirements on organizations processing children's personal information. (Source: Norton Rose Fulbright -- Data Protection Report, https://www.dataprotectionreport.com/2026/10/cipa-legislation-enacted/)"
+  },
+  {
+    "id": "privacy-weekly-2026-12-21-8",
+    "title": "[2026-12-21] [[California] CalPrivacy Fines Data Brokers and [Colorado] New AI Regulations Proposed] [California] CalPrivacy Fines Data Brokers and [Colorado] New AI Regulations Proposed",
+    "text": "California's CalPrivacy has imposed fines on data brokers for non-compliance with data privacy regulations. Meanwhile, Colorado is proposing new regulations aimed at overseeing artificial intelligence applications, signaling a growing focus on AI governance in the state. (Source: Norton Rose Fulbright -- Data Protection Report, https://www.dataprotectionreport.com/2026/09/internet-privacy-updates-calprivacy-fines-data-brokers-colorado-proposes-new-ai-regulations/)"
+  },
+  {
     "id": "privacy-weekly-2026-12-15-1",
     "title": "[2026-12-15] FPF Releases Third Annual Report on the State Comprehensive Privacy Law Landscape",
     "text": "The Future of Privacy Forum has published its third annual report analyzing the current landscape of comprehensive privacy laws in the United States. The report aims to provide insights into the development and implications of various state privacy regulations. (Source: Future of Privacy Forum, https://fpf.org/blog/fpf-releases-third-annual-report-on-the-state-comprehensive-privacy-law-landscape/)"
@@ -601,46 +641,6 @@ export const PRIVACY_LAW_WEEKLY_UPDATE_CHUNKS = [
     "id": "privacy-weekly-2026-10-19-7",
     "title": "[2026-10-19] [EU] [EU] The EU AI Act – when does it become enforceable now?",
     "text": "This article discusses the enforcement timeline of the EU AI Act, which is a legislative framework aimed at regulating artificial intelligence within the European Union. It highlights key dates and milestones for implementation, as well as the implications for businesses and stakeholders in the AI sector. (Source: Norton Rose Fulbright -- Data Protection Report, https://www.dataprotectionreport.com/2026/07/the-eu-ai-act-when-does-it-become-enforceable-now/)"
-  },
-  {
-    "id": "privacy-weekly-2026-10-19-8",
-    "title": "[2026-10-19] [United States] [United States] Rhode Island’s New AI and Healthcare Privacy Law",
-    "text": "Rhode Island has enacted a new law focused on the intersection of artificial intelligence and healthcare privacy. This legislation aims to establish guidelines for the use of AI in healthcare settings while ensuring the protection of patient privacy rights. (Source: Norton Rose Fulbright -- Data Protection Report, https://www.dataprotectionreport.com/2026/07/rhode-islands-new-ai-and-healthcare-privacy-law/)"
-  },
-  {
-    "id": "privacy-weekly-2026-10-19-9",
-    "title": "[2026-10-19] [[Spain] Record €18m fine for an IT service provider to the aviation sector – reuse of customer data] Record €18m fine for an IT service provider to the aviation sector &#8211; reuse of customer data",
-    "text": "The Spanish Data Protection Agency has imposed a record fine of €18 million on Amadeus for violations of GDPR related to the unauthorized use of traveler data. The decision highlights the importance of obtaining consent before processing personal data. (Source: Norton Rose Fulbright -- Data Protection Report, https://www.dataprotectionreport.com/2026/06/record-e18m-fine-for-amadeus-from-spanish-data-protection-agency-for-gdpr-violations-related-to-use-of-traveller-data-without-consent/)"
-  },
-  {
-    "id": "privacy-weekly-2026-10-12-1",
-    "title": "[2026-10-12] [United States] [United States] FPF Submits Comments to Inform Vermont Age-Appropriate Design Code Act Rulemaking Process",
-    "text": "The Future of Privacy Forum has submitted comments to aid in the rulemaking process for Vermont's Age-Appropriate Design Code Act. This act aims to address data protection measures for minors and ensure that digital services are designed with children's safety in mind. (Source: Future of Privacy Forum, https://fpf.org/blog/fpf-submits-comments-to-inform-vermont-age-appropriate-design-code-act-rulemaking-process/)"
-  },
-  {
-    "id": "privacy-weekly-2026-10-12-2",
-    "title": "[2026-10-12] [Global] Benchmarking Privacy in Frontier AI Development",
-    "text": "The article discusses the importance of measuring and governing privacy in the context of frontier AI development and deployment. It emphasizes the need for frameworks that integrate privacy considerations into AI research and applications. (Source: Future of Privacy Forum, https://fpf.org/blog/what-gets-measured-gets-governed-benchmarking-privacy-in-frontier-ai-development-and-deployment/)"
-  },
-  {
-    "id": "privacy-weekly-2026-10-12-3",
-    "title": "[2026-10-12] [Global] New FPF Report Analyzes the Rise in Chatbot Legislation & What’s Ahead",
-    "text": "The Future of Privacy Forum has published a new report assessing the increasing legislative focus on chatbot regulations. The report outlines current trends in chatbot legislation and anticipates future developments in this area, particularly regarding data protection and ethical concerns. (Source: Future of Privacy Forum, https://fpf.org/press-releases/new-fpf-report-analyzes-the-rise-in-chatbot-legislation-whats-ahead/)"
-  },
-  {
-    "id": "privacy-weekly-2026-10-12-4",
-    "title": "[2026-10-12] [United States] [United States] Updating the Delaware Personal Data Privacy Act",
-    "text": "Delaware has announced updates to its Personal Data Privacy Act, marking a significant move in enhancing data privacy regulations. This update reflects a broader trend among U.S. states to strengthen privacy protections for residents. (Source: Future of Privacy Forum, https://fpf.org/blog/updating-the-delaware-personal-data-privacy-act-the-first-state-becomes-the-latest-to-get-a-privacy-refresh/)"
-  },
-  {
-    "id": "privacy-weekly-2026-10-12-5",
-    "title": "[2026-10-12] [United States] [United States] Colorado Proposes New AI Regulations",
-    "text": "The article discusses updates in internet privacy, highlighting California's CalPrivacy enforcement actions against data brokers and Colorado's proposal for new regulations regarding artificial intelligence. These developments signify ongoing efforts to strengthen data protection and govern AI within the U.S. (Source: Norton Rose Fulbright -- Data Protection Report, https://www.dataprotectionreport.com/2026/09/internet-privacy-updates-calprivacy-fines-data-brokers-colorado-proposes-new-ai-regulations/)"
-  },
-  {
-    "id": "privacy-weekly-2026-10-12-6",
-    "title": "[2026-10-12] [United States] [United States] NYDFS Fines Licensee for Inadequate Cyber Risk Assessment",
-    "text": "The New York Department of Financial Services (NYDFS) has imposed a $250,000 fine on a licensed entity for failing to conduct adequate cyber risk assessments. This enforcement action highlights the importance of compliance with cybersecurity regulations in the financial sector. (Source: Norton Rose Fulbright -- Data Protection Report, https://www.dataprotectionreport.com/2026/08/nydfs-levies-250000-fine-on-licensee-for-inadequate-cyber-risk-assessment/)"
   }
 ];
 
